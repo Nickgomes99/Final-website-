@@ -1,0 +1,1322 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hoodie Lab Pro</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap");
+
+      :root {
+        --bg: #f2f0eb;
+        --card: rgba(255, 255, 255, 0.75);
+        --ink: #13242e;
+        --ink-soft: #5a6a73;
+        --line: #cfdbde;
+        --teal: #0d8d8a;
+        --teal-soft: #dff4f2;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Outfit", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(
+            circle at 90% 10%,
+            rgba(138, 13, 120, 0.32) 0%,
+            transparent 28%
+          ),
+          radial-gradient(
+            circle at 10% 12%,
+            rgba(13, 108, 200, 0.3) 0%,
+            transparent 28%
+          ),
+          radial-gradient(
+            circle at 50% 90%,
+            rgba(250, 100, 50, 0.28) 0%,
+            transparent 32%
+          ),
+          radial-gradient(
+            circle at 75% 60%,
+            rgba(13, 200, 138, 0.22) 0%,
+            transparent 28%
+          ),
+          radial-gradient(
+            circle at 25% 55%,
+            rgba(250, 200, 30, 0.22) 0%,
+            transparent 26%
+          ),
+          linear-gradient(
+            145deg,
+            #1a1a2e 0%,
+            #16213e 40%,
+            #0f3460 70%,
+            #1a1a2e 100%
+          );
+        min-height: 100vh;
+        padding: 1.25rem;
+      }
+
+      .shell {
+        max-width: 1220px;
+        margin: 0 auto;
+      }
+
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        align-items: center;
+        margin-bottom: 1rem;
+      }
+
+      .brand h1 {
+        margin: 0;
+        font-family: "Bebas Neue", sans-serif;
+        letter-spacing: 0.05em;
+        font-size: 2.35rem;
+        line-height: 0.9;
+      }
+
+      .brand p {
+        margin: 0.2rem 0 0;
+        color: var(--ink-soft);
+        font-size: 0.88rem;
+      }
+
+      .badge-row {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
+
+      .badge {
+        padding: 0.38rem 0.7rem;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.8);
+        font-size: 0.78rem;
+        color: var(--ink-soft);
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 1rem;
+      }
+
+      .card {
+        border-radius: 24px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        backdrop-filter: blur(8px);
+        box-shadow: 0 24px 45px rgba(19, 36, 46, 0.12);
+      }
+
+      .preview {
+        padding: 1rem;
+      }
+
+      .preview-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        margin-bottom: 0.85rem;
+      }
+
+      .preview-head h2 {
+        margin: 0;
+        font-size: 1.1rem;
+      }
+
+      .preview-head p {
+        margin: 0;
+        font-size: 0.84rem;
+        color: var(--ink-soft);
+      }
+
+      .stage {
+        position: relative;
+        min-height: 640px;
+        border-radius: 18px;
+        border: 1px solid #b9cfd2;
+        overflow: hidden;
+        background:
+          linear-gradient(
+            180deg,
+            rgba(13, 141, 138, 0.08),
+            rgba(255, 255, 255, 0.1)
+          ),
+          repeating-linear-gradient(
+            90deg,
+            rgba(13, 141, 138, 0.06) 0,
+            rgba(13, 141, 138, 0.06) 1px,
+            transparent 1px,
+            transparent 36px
+          ),
+          repeating-linear-gradient(
+            0deg,
+            rgba(13, 141, 138, 0.06) 0,
+            rgba(13, 141, 138, 0.06) 1px,
+            transparent 1px,
+            transparent 36px
+          );
+      }
+
+      .model-layer,
+      .hoodie-layer {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      .model-layer {
+        object-fit: contain;
+        object-position: center top;
+        transform: scale(0.9);
+        transform-origin: center top;
+      }
+
+      .hoodie-layer {
+        filter: drop-shadow(0 16px 18px rgba(0, 0, 0, 0.14));
+      }
+
+      .controls {
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+
+      .section {
+        background: rgba(255, 255, 255, 0.85);
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        padding: 0.82rem;
+      }
+
+      .section h3 {
+        margin: 0 0 0.7rem;
+        font-size: 0.74rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+      }
+
+      .row {
+        display: flex;
+        gap: 0.55rem;
+      }
+
+      .row > * {
+        flex: 1;
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.33rem;
+      }
+
+      .field label {
+        font-size: 0.82rem;
+        color: var(--ink-soft);
+      }
+
+      input[type="text"],
+      input[type="color"],
+      input[type="range"],
+      button,
+      .upload-label {
+        width: 100%;
+        font: inherit;
+      }
+
+      input[type="text"] {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        height: 38px;
+        padding: 0 0.6rem;
+        background: white;
+      }
+
+      input[type="color"] {
+        height: 38px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: white;
+      }
+
+      input[type="range"] {
+        accent-color: var(--teal);
+      }
+
+      .choice-group {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.38rem;
+      }
+
+      .choice {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: white;
+        font-size: 0.75rem;
+        padding: 0.45rem 0.2rem;
+        cursor: pointer;
+        transition: 0.2s ease;
+      }
+
+      .choice:hover {
+        border-color: #8fb7bb;
+        transform: translateY(-1px);
+      }
+
+      .choice.active {
+        background: var(--teal-soft);
+        border-color: var(--teal);
+      }
+
+      .toggle {
+        margin-top: 0.35rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: var(--ink-soft);
+        font-size: 0.85rem;
+      }
+
+      .asset-toolbar {
+        display: flex;
+        gap: 0.55rem;
+        margin-bottom: 0.55rem;
+      }
+
+      .upload-label,
+      .ghost-btn {
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: white;
+        font-size: 0.78rem;
+        height: 36px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+
+      .upload-label {
+        color: #0d6f73;
+      }
+
+      .ghost-btn {
+        color: var(--ink-soft);
+      }
+
+      .ghost-btn:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+
+      .assets-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.4rem;
+      }
+
+      .asset-btn {
+        border: 1px solid var(--line);
+        background: white;
+        border-radius: 10px;
+        padding: 0.25rem;
+        cursor: pointer;
+        text-align: left;
+      }
+
+      .asset-btn img {
+        width: 100%;
+        height: 42px;
+        object-fit: cover;
+        border-radius: 7px;
+        display: block;
+      }
+
+      .asset-btn span {
+        font-size: 0.67rem;
+        color: var(--ink-soft);
+        display: block;
+        margin-top: 0.2rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .asset-btn.active {
+        border-color: var(--teal);
+        box-shadow: inset 0 0 0 1px var(--teal);
+      }
+
+      .meta {
+        margin-top: 0.35rem;
+        color: var(--ink-soft);
+        font-size: 0.8rem;
+      }
+
+      .guide-layer {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.2s ease;
+      }
+
+      .guide-layer.active {
+        opacity: 1;
+      }
+
+      .guide-line {
+        position: absolute;
+        border-color: rgba(255, 101, 75, 0.82);
+        border-style: dashed;
+      }
+
+      .guide-center {
+        left: 50%;
+        top: 0;
+        height: 100%;
+        border-left-width: 2px;
+      }
+
+      .guide-shoulder {
+        left: 21%;
+        top: 37%;
+        width: 58%;
+        border-top-width: 2px;
+      }
+
+      .guide-chest {
+        left: 24%;
+        top: 48%;
+        width: 52%;
+        border-top-width: 2px;
+      }
+
+      .guide-waist {
+        left: 26%;
+        top: 61%;
+        width: 48%;
+        border-top-width: 2px;
+      }
+
+      .guide-note {
+        position: absolute;
+        right: 0.65rem;
+        top: 0.65rem;
+        background: rgba(18, 36, 45, 0.82);
+        color: #ffffff;
+        font-size: 0.68rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        padding: 0.24rem 0.46rem;
+        border-radius: 999px;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .card,
+      .section {
+        animation: fadeInUp 0.45s ease;
+      }
+
+      @media (max-width: 980px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+
+        .stage {
+          min-height: 530px;
+        }
+      }
+
+      @media (max-width: 620px) {
+        body {
+          padding: 0.75rem;
+        }
+
+        .topbar {
+          flex-direction: column;
+          align-items: start;
+        }
+
+        .choice-group,
+        .assets-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .row {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <h1>Hoodie Lab Pro</h1>
+          <p>
+            Upload clothing assets, style hoodies, and preview every variation
+            instantly.
+          </p>
+        </div>
+        <div class="badge-row">
+          <span class="badge">Live preview</span>
+          <span class="badge">Asset uploads</span>
+          <span class="badge">Mobile ready</span>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="card preview">
+          <div class="preview-head">
+            <h2>Studio Preview</h2>
+            <p id="summaryText">PULLOVER | Single color | Scale 1.00x</p>
+          </div>
+
+          <div class="stage">
+            <img
+              class="model-layer"
+              src="../images/model-base.png"
+              alt="Base model image"
+            />
+
+            <svg
+              class="hoodie-layer"
+              viewBox="0 0 400 640"
+              aria-label="Hoodie overlay"
+            >
+              <defs>
+                <clipPath id="assetClip">
+                  <rect
+                    id="assetClipRect"
+                    x="130"
+                    y="188"
+                    width="140"
+                    height="180"
+                    rx="38"
+                    ry="38"
+                  ></rect>
+                </clipPath>
+              </defs>
+
+              <g id="hoodieGroup" transform="translate(0 0) scale(1)">
+                <path id="hoodShape" fill="#23313b"></path>
+                <rect
+                  id="bodyShape"
+                  x="120"
+                  y="175"
+                  width="160"
+                  height="218"
+                  rx="44"
+                  fill="#23313b"
+                />
+                <rect
+                  id="leftSleeve"
+                  x="84"
+                  y="186"
+                  width="55"
+                  height="208"
+                  rx="28"
+                  fill="#23313b"
+                />
+                <rect
+                  id="rightSleeve"
+                  x="261"
+                  y="186"
+                  width="55"
+                  height="208"
+                  rx="28"
+                  fill="#23313b"
+                />
+                <image
+                  id="assetImage"
+                  x="130"
+                  y="188"
+                  width="140"
+                  height="180"
+                  preserveAspectRatio="xMidYMid slice"
+                  clip-path="url(#assetClip)"
+                  opacity="0"
+                ></image>
+                <rect
+                  id="waistband"
+                  x="124"
+                  y="360"
+                  width="152"
+                  height="22"
+                  rx="11"
+                  fill="#1a252d"
+                />
+                <path id="pocketShape" fill="#1a252d" opacity="0.95"></path>
+                <line
+                  id="zipLine"
+                  x1="200"
+                  y1="186"
+                  x2="200"
+                  y2="385"
+                  stroke="#efefef"
+                  stroke-width="2"
+                  opacity="0"
+                />
+                <line
+                  id="drawLeft"
+                  x1="192"
+                  y1="176"
+                  x2="186"
+                  y2="230"
+                  stroke="#ececec"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <line
+                  id="drawRight"
+                  x1="208"
+                  y1="176"
+                  x2="214"
+                  y2="230"
+                  stroke="#ececec"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <text
+                  id="logoText"
+                  x="200"
+                  y="265"
+                  text-anchor="middle"
+                  font-size="26"
+                  font-family="Outfit, sans-serif"
+                  font-weight="700"
+                  fill="#ffffff"
+                >
+                  YOUR LOGO
+                </text>
+              </g>
+            </svg>
+
+            <div class="guide-layer" id="guideLayer" aria-hidden="true">
+              <span class="guide-line guide-center"></span>
+              <span class="guide-line guide-shoulder"></span>
+              <span class="guide-line guide-chest"></span>
+              <span class="guide-line guide-waist"></span>
+              <span class="guide-note">Alignment Mode</span>
+            </div>
+          </div>
+        </section>
+
+        <aside class="card controls">
+          <section class="section">
+            <h3>Clothing Assets</h3>
+            <div class="asset-toolbar">
+              <label class="upload-label" for="assetUpload"
+                >Add clothing image</label
+              >
+              <button id="clearAssetBtn" class="ghost-btn" type="button">
+                Clear selected
+              </button>
+            </div>
+            <input
+              id="assetUpload"
+              type="file"
+              accept="image/png,image/jpeg,image/webp,image/svg+xml"
+              multiple
+              hidden
+            />
+            <div id="assetsGrid" class="assets-grid"></div>
+            <div class="row" style="margin-top: 0.5rem">
+              <div class="field">
+                <label for="assetScale">Asset scale</label>
+                <input
+                  id="assetScale"
+                  type="range"
+                  min="0.3"
+                  max="2.2"
+                  step="0.005"
+                  value="1"
+                />
+              </div>
+              <div class="field">
+                <label for="assetOpacity">Asset opacity</label>
+                <input
+                  id="assetOpacity"
+                  type="range"
+                  min="0"
+                  max="1"
+                  step="0.01"
+                  value="0.9"
+                />
+                <input
+                  id="assetOpacity"
+                  type="range"
+                  min="0"
+                  max="1"
+                  step="0.01"
+                  value="1"
+                />
+              </div>
+            </div>
+            <div class="row" style="margin-top: 0.45rem">
+              <div class="field">
+                <label for="assetOffsetX">Asset X offset</label>
+                <input
+                  id="assetOffsetX"
+                  type="range"
+                  min="-160"
+                  max="160"
+                  step="0.5"
+                  value="0"
+                />
+              </div>
+              <div class="field">
+                <label for="assetOffsetY">Asset Y offset</label>
+                <input
+                  id="assetOffsetY"
+                  type="range"
+                  min="-180"
+                  max="180"
+                  step="0.5"
+                  value="0"
+                />
+              </div>
+            </div>
+            <div class="row" style="margin-top: 0.45rem">
+              <button id="saveAlignBtn" class="ghost-btn" type="button">
+                Save style alignment
+              </button>
+              <button id="resetAlignBtn" class="ghost-btn" type="button">
+                Reset style alignment
+              </button>
+            </div>
+            <label class="toggle" for="showAssetToggle"
+              >Show selected asset
+              <input id="showAssetToggle" type="checkbox" checked />
+            </label>
+          </section>
+
+          <section class="section">
+            <h3>Fit And Details</h3>
+            <div class="field">
+              <label for="fitScale">Fit scale</label>
+              <input
+                id="fitScale"
+                type="range"
+                min="0.6"
+                max="1.45"
+                step="0.005"
+                value="1"
+              />
+            </div>
+            <div class="field">
+              <label for="offsetX">Horizontal placement</label>
+              <input
+                id="offsetX"
+                type="range"
+                min="-140"
+                max="140"
+                step="0.5"
+                value="0"
+              />
+            </div>
+            <div class="field">
+              <label for="offsetY">Vertical placement</label>
+              <input
+                id="offsetY"
+                type="range"
+                min="-170"
+                max="170"
+                step="0.5"
+                value="0"
+              />
+            </div>
+            <label class="toggle" for="pocketToggle"
+              >Front pocket
+              <input id="pocketToggle" type="checkbox" checked />
+            </label>
+            <label class="toggle" for="drawToggle"
+              >Drawstrings
+              <input id="drawToggle" type="checkbox" checked />
+            </label>
+            <label class="toggle" for="alignToggle"
+              >Alignment mode
+              <input id="alignToggle" type="checkbox" />
+            </label>
+            <p class="meta" id="assetStatus">
+              Tip: Upload product images from your device to expand this
+              library.
+            </p>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script>
+      const state = {
+        style: "pullover",
+        bodyColor: "#23313b",
+        sleeveColor: "#23313b",
+        twoTone: false,
+        logo: "YOUR LOGO",
+        logoColor: "#ffffff",
+        logoSize: 26,
+        fitScale: 1,
+        offsetX: 0,
+        offsetY: 0,
+        pocket: true,
+        drawstrings: true,
+        showGuides: false,
+        showAsset: true,
+        assetId: null,
+        assetScale: 1,
+        assetOffsetX: 0,
+        assetOffsetY: 0,
+        assetOpacity: 1,
+      };
+
+      const styleMap = {
+        pullover: {
+          bodyY: 226,
+          bodyH: 240,
+          bodyW: 198,
+          sleeveW: 66,
+          sleeveH: 210,
+          hoodDepth: 58,
+          logoY: 338,
+          zipper: false,
+          defaultFitScale: 1,
+          defaultOffsetX: 0,
+          defaultOffsetY: 0,
+          uploadRect: { x: 98, y: 214, w: 204, h: 278, rx: 44 },
+        },
+        zip: {
+          bodyY: 226,
+          bodyH: 240,
+          bodyW: 198,
+          sleeveW: 66,
+          sleeveH: 210,
+          hoodDepth: 58,
+          logoY: 338,
+          zipper: true,
+          defaultFitScale: 1,
+          defaultOffsetX: 0,
+          defaultOffsetY: 0,
+          uploadRect: { x: 98, y: 214, w: 204, h: 278, rx: 44 },
+        },
+        oversized: {
+          bodyY: 220,
+          bodyH: 258,
+          bodyW: 214,
+          sleeveW: 74,
+          sleeveH: 224,
+          hoodDepth: 66,
+          logoY: 344,
+          zipper: false,
+          defaultFitScale: 0.99,
+          defaultOffsetX: 0,
+          defaultOffsetY: 2,
+          uploadRect: { x: 86, y: 208, w: 228, h: 294, rx: 48 },
+        },
+        cropped: {
+          bodyY: 236,
+          bodyH: 188,
+          bodyW: 188,
+          sleeveW: 62,
+          sleeveH: 186,
+          hoodDepth: 52,
+          logoY: 320,
+          zipper: false,
+          defaultFitScale: 1.01,
+          defaultOffsetX: 0,
+          defaultOffsetY: -2,
+          uploadRect: { x: 102, y: 224, w: 196, h: 236, rx: 40 },
+        },
+      };
+
+      function buildPresetSvg(label, c1, c2, c3) {
+        const svg = `
+          <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 120'>
+            <defs>
+              <linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>
+                <stop offset='0%' stop-color='${c1}'/>
+                <stop offset='100%' stop-color='${c2}'/>
+              </linearGradient>
+            </defs>
+            <rect width='220' height='120' fill='url(#g)'/>
+            <circle cx='48' cy='34' r='20' fill='${c3}' fill-opacity='0.45'/>
+            <circle cx='170' cy='84' r='26' fill='${c3}' fill-opacity='0.28'/>
+            <path d='M0,92 Q66,54 132,92 T264,92 V120 H0 Z' fill='${c3}' fill-opacity='0.28'/>
+            <text x='110' y='66' text-anchor='middle' fill='#ffffff' font-size='20' font-family='Arial' font-weight='700'>${label}</text>
+          </svg>
+        `;
+
+        return `data:image/svg+xml,${encodeURIComponent(svg.trim())}`;
+      }
+
+      const assets = [
+        {
+          id: "preset-street",
+          name: "Street Fade",
+          url: buildPresetSvg("STREET", "#364b68", "#0d8d8a", "#ffb14d"),
+          kind: "preset",
+        },
+        {
+          id: "preset-vintage",
+          name: "Vintage Sport",
+          url: buildPresetSvg("SPORT", "#8a2f37", "#e07a4e", "#ffcf77"),
+          kind: "preset",
+        },
+        {
+          id: "preset-night",
+          name: "Night Tech",
+          url: buildPresetSvg("TECH", "#1e2531", "#303e52", "#5ce2ea"),
+          kind: "preset",
+        },
+        {
+          id: "preset-college",
+          name: "College Club",
+          url: buildPresetSvg("CLUB", "#355b3f", "#8fae5a", "#f6d47f"),
+          kind: "preset",
+        },
+      ];
+
+      const defaultUploadAlignmentByStyle = {
+        pullover: { assetScale: 1, assetOffsetX: 0, assetOffsetY: 0 },
+        zip: { assetScale: 1, assetOffsetX: 0, assetOffsetY: 0 },
+        oversized: { assetScale: 0.98, assetOffsetX: 0, assetOffsetY: 2 },
+        cropped: { assetScale: 1.02, assetOffsetX: 0, assetOffsetY: -2 },
+      };
+      const uploadAlignmentByStyle = JSON.parse(
+        JSON.stringify(defaultUploadAlignmentByStyle),
+      );
+
+      state.assetId = assets[0].id;
+
+      const hoodieGroup = document.getElementById("hoodieGroup");
+      const hoodShape = document.getElementById("hoodShape");
+      const bodyShape = document.getElementById("bodyShape");
+      const leftSleeve = document.getElementById("leftSleeve");
+      const rightSleeve = document.getElementById("rightSleeve");
+      const waistband = document.getElementById("waistband");
+      const pocketShape = document.getElementById("pocketShape");
+      const zipLine = document.getElementById("zipLine");
+      const drawLeft = document.getElementById("drawLeft");
+      const drawRight = document.getElementById("drawRight");
+      const logoText = document.getElementById("logoText");
+      const assetImage = document.getElementById("assetImage");
+      const assetClipRect = document.getElementById("assetClipRect");
+
+      const summaryText = document.getElementById("summaryText");
+      const assetStatus = document.getElementById("assetStatus");
+
+      const fitScaleInput = document.getElementById("fitScale");
+      const offsetXInput = document.getElementById("offsetX");
+      const offsetYInput = document.getElementById("offsetY");
+      const pocketToggle = document.getElementById("pocketToggle");
+      const drawToggle = document.getElementById("drawToggle");
+      const alignToggle = document.getElementById("alignToggle");
+      const showAssetToggle = document.getElementById("showAssetToggle");
+      const assetScaleInput = document.getElementById("assetScale");
+      const assetOffsetXInput = document.getElementById("assetOffsetX");
+      const assetOffsetYInput = document.getElementById("assetOffsetY");
+      const assetOpacityInput = document.getElementById("assetOpacity");
+      const saveAlignBtn = document.getElementById("saveAlignBtn");
+      const resetAlignBtn = document.getElementById("resetAlignBtn");
+      const assetsGrid = document.getElementById("assetsGrid");
+      const assetUpload = document.getElementById("assetUpload");
+      const clearAssetBtn = document.getElementById("clearAssetBtn");
+      const guideLayer = document.getElementById("guideLayer");
+
+      function adjustColor(hex, amount) {
+        const sanitized = hex.replace("#", "");
+        const num = parseInt(sanitized, 16);
+        const r = Math.min(255, Math.max(0, (num >> 16) + amount));
+        const g = Math.min(255, Math.max(0, ((num >> 8) & 0x00ff) + amount));
+        const b = Math.min(255, Math.max(0, (num & 0x0000ff) + amount));
+        return `#${((r << 16) | (g << 8) | b).toString(16).padStart(6, "0")}`;
+      }
+
+      function getActiveAsset() {
+        return assets.find((asset) => asset.id === state.assetId) || null;
+      }
+
+      function hasUploadedAssets() {
+        return assets.some((asset) => asset.kind === "upload");
+      }
+
+      function getPreferredUploadAsset() {
+        return assets.find((asset) => asset.kind === "upload") || null;
+      }
+
+      function renderAssets() {
+        assetsGrid.innerHTML = "";
+        const uploadMode = hasUploadedAssets();
+        const visibleAssets = uploadMode
+          ? assets.filter((asset) => asset.kind === "upload")
+          : assets;
+
+        visibleAssets.forEach((asset) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = `asset-btn ${state.assetId === asset.id ? "active" : ""}`;
+          button.innerHTML = `<img src="${asset.url}" alt="${asset.name}"><span>${asset.name}</span>`;
+          button.addEventListener("click", () => {
+            state.assetId = asset.id;
+            renderAssets();
+            render();
+          });
+          assetsGrid.appendChild(button);
+        });
+      }
+
+      function removeUploadedAssetById(assetId) {
+        const index = assets.findIndex(
+          (asset) => asset.id === assetId && asset.kind === "upload",
+        );
+        if (index === -1) {
+          return;
+        }
+
+        URL.revokeObjectURL(assets[index].url);
+        assets.splice(index, 1);
+      }
+
+      function applyUploadAlignmentForStyle(styleKey) {
+        const preset =
+          uploadAlignmentByStyle[styleKey] ||
+          defaultUploadAlignmentByStyle.pullover;
+        state.assetScale = preset.assetScale;
+        state.assetOffsetX = preset.assetOffsetX;
+        state.assetOffsetY = preset.assetOffsetY;
+
+        assetScaleInput.value = String(state.assetScale);
+        assetOffsetXInput.value = String(state.assetOffsetX);
+        assetOffsetYInput.value = String(state.assetOffsetY);
+      }
+
+      function saveCurrentUploadAlignmentForStyle(styleKey) {
+        uploadAlignmentByStyle[styleKey] = {
+          assetScale: state.assetScale,
+          assetOffsetX: state.assetOffsetX,
+          assetOffsetY: state.assetOffsetY,
+        };
+      }
+
+      function resetUploadAlignmentForStyle(styleKey) {
+        uploadAlignmentByStyle[styleKey] = {
+          ...defaultUploadAlignmentByStyle[styleKey],
+        };
+        applyUploadAlignmentForStyle(styleKey);
+      }
+
+      function render() {
+        const shape = styleMap[state.style];
+        const bodyX = 200 - shape.bodyW / 2;
+        const sleeveLeftX = bodyX - shape.sleeveW + 20;
+        const sleeveRightX = bodyX + shape.bodyW - 20;
+        const cuffY = shape.bodyY + shape.bodyH - 18;
+        const pocketY = shape.bodyY + shape.bodyH - 78;
+
+        const hoodPath = `M ${bodyX + 36} ${shape.bodyY + 16} C ${bodyX + 52} ${shape.bodyY - shape.hoodDepth}, ${bodyX + shape.bodyW - 52} ${shape.bodyY - shape.hoodDepth}, ${bodyX + shape.bodyW - 36} ${shape.bodyY + 16} Q 200 ${shape.bodyY + 38}, ${bodyX + 36} ${shape.bodyY + 16}`;
+
+        hoodShape.setAttribute("d", hoodPath);
+        hoodShape.setAttribute("fill", adjustColor(state.bodyColor, -8));
+
+        bodyShape.setAttribute("x", bodyX);
+        bodyShape.setAttribute("y", shape.bodyY);
+        bodyShape.setAttribute("width", shape.bodyW);
+        bodyShape.setAttribute("height", shape.bodyH);
+        bodyShape.setAttribute("fill", state.bodyColor);
+
+        leftSleeve.setAttribute("x", sleeveLeftX);
+        leftSleeve.setAttribute("y", shape.bodyY + 11);
+        leftSleeve.setAttribute("width", shape.sleeveW);
+        leftSleeve.setAttribute("height", shape.sleeveH);
+        leftSleeve.setAttribute(
+          "fill",
+          state.twoTone ? state.sleeveColor : state.bodyColor,
+        );
+
+        rightSleeve.setAttribute("x", sleeveRightX);
+        rightSleeve.setAttribute("y", shape.bodyY + 11);
+        rightSleeve.setAttribute("width", shape.sleeveW);
+        rightSleeve.setAttribute("height", shape.sleeveH);
+        rightSleeve.setAttribute(
+          "fill",
+          state.twoTone ? state.sleeveColor : state.bodyColor,
+        );
+
+        waistband.setAttribute("x", bodyX + 4);
+        waistband.setAttribute("y", cuffY);
+        waistband.setAttribute("width", shape.bodyW - 8);
+        waistband.setAttribute("fill", adjustColor(state.bodyColor, -20));
+
+        const pocketPath = `M ${bodyX + 24} ${pocketY} Q 200 ${pocketY + 20}, ${bodyX + shape.bodyW - 24} ${pocketY} L ${bodyX + shape.bodyW - 36} ${pocketY + 44} Q 200 ${pocketY + 62}, ${bodyX + 36} ${pocketY + 44} Z`;
+        pocketShape.setAttribute("d", pocketPath);
+        pocketShape.setAttribute("display", state.pocket ? "block" : "none");
+        pocketShape.setAttribute("fill", adjustColor(state.bodyColor, -24));
+
+        zipLine.setAttribute("y1", shape.bodyY + 10);
+        zipLine.setAttribute("y2", shape.bodyY + shape.bodyH - 12);
+        zipLine.setAttribute("opacity", shape.zipper ? "1" : "0");
+
+        drawLeft.setAttribute("y1", shape.bodyY + 6);
+        drawLeft.setAttribute("y2", shape.bodyY + 60);
+        drawRight.setAttribute("y1", shape.bodyY + 6);
+        drawRight.setAttribute("y2", shape.bodyY + 60);
+        drawLeft.setAttribute("display", state.drawstrings ? "block" : "none");
+        drawRight.setAttribute("display", state.drawstrings ? "block" : "none");
+
+        let activeAsset = getActiveAsset();
+        if (
+          hasUploadedAssets() &&
+          (!activeAsset || activeAsset.kind !== "upload")
+        ) {
+          activeAsset = getPreferredUploadAsset();
+          state.assetId = activeAsset?.id || null;
+          renderAssets();
+        }
+        const isUploadedAsset = activeAsset?.kind === "upload";
+        const showOnlyUploadedImage = state.showAsset && isUploadedAsset;
+        saveAlignBtn.disabled = !isUploadedAsset;
+        resetAlignBtn.disabled = !isUploadedAsset;
+
+        const hoodieBaseOpacity = showOnlyUploadedImage ? "0" : "1";
+        hoodShape.setAttribute("opacity", hoodieBaseOpacity);
+        bodyShape.setAttribute("opacity", hoodieBaseOpacity);
+        leftSleeve.setAttribute("opacity", hoodieBaseOpacity);
+        rightSleeve.setAttribute("opacity", hoodieBaseOpacity);
+        waistband.setAttribute("opacity", hoodieBaseOpacity);
+        pocketShape.setAttribute(
+          "opacity",
+          showOnlyUploadedImage ? "0" : state.pocket ? "0.95" : "0",
+        );
+        zipLine.setAttribute(
+          "opacity",
+          showOnlyUploadedImage ? "0" : shape.zipper ? "1" : "0",
+        );
+        drawLeft.setAttribute(
+          "display",
+          showOnlyUploadedImage ? "none" : state.drawstrings ? "block" : "none",
+        );
+        drawRight.setAttribute(
+          "display",
+          showOnlyUploadedImage ? "none" : state.drawstrings ? "block" : "none",
+        );
+
+        logoText.textContent = state.logo.trim() || "YOUR LOGO";
+        logoText.setAttribute("y", shape.logoY);
+        logoText.setAttribute("font-size", String(state.logoSize));
+        logoText.setAttribute("fill", state.logoColor);
+        logoText.setAttribute("opacity", showOnlyUploadedImage ? "0" : "1");
+
+        const uploadRect = shape.uploadRect;
+        const clipX = isUploadedAsset ? uploadRect.x : bodyX + 10;
+        const clipY = isUploadedAsset ? uploadRect.y : shape.bodyY + 16;
+        const clipW = isUploadedAsset ? uploadRect.w : shape.bodyW - 20;
+        const clipH = isUploadedAsset ? uploadRect.h : shape.bodyH - 42;
+        const adjustedW = clipW * state.assetScale;
+        const adjustedH = clipH * state.assetScale;
+        const adjustedX = clipX - (adjustedW - clipW) / 2 + state.assetOffsetX;
+        const adjustedY = clipY - (adjustedH - clipH) / 2 + state.assetOffsetY;
+
+        assetClipRect.setAttribute("x", String(clipX));
+        assetClipRect.setAttribute("y", String(clipY));
+        assetClipRect.setAttribute("width", String(clipW));
+        assetClipRect.setAttribute("height", String(clipH));
+        assetClipRect.setAttribute(
+          "rx",
+          isUploadedAsset ? String(uploadRect.rx) : "36",
+        );
+        assetClipRect.setAttribute(
+          "ry",
+          isUploadedAsset ? String(uploadRect.rx) : "36",
+        );
+
+        if (state.showAsset && activeAsset) {
+          assetImage.setAttribute("href", activeAsset.url);
+          assetImage.setAttribute("x", String(adjustedX));
+          assetImage.setAttribute("y", String(adjustedY));
+          assetImage.setAttribute("width", String(adjustedW));
+          assetImage.setAttribute("height", String(adjustedH));
+          assetImage.setAttribute("opacity", String(state.assetOpacity));
+        } else {
+          assetImage.removeAttribute("href");
+          assetImage.setAttribute("opacity", "0");
+        }
+
+        const pivotX = 200;
+        const pivotY = 320;
+        const fitScaleBoost = showOnlyUploadedImage ? 1.65 : 1;
+        const effectiveFitScale = 1 + (state.fitScale - 1) * fitScaleBoost;
+        const scaledOffsetX = pivotX * (1 - effectiveFitScale) + state.offsetX;
+        const scaledOffsetY = pivotY * (1 - effectiveFitScale) + state.offsetY;
+        hoodieGroup.setAttribute(
+          "transform",
+          `translate(${scaledOffsetX} ${scaledOffsetY}) scale(${effectiveFitScale})`,
+        );
+        guideLayer.classList.toggle("active", state.showGuides);
+
+        summaryText.textContent = `${state.style.toUpperCase()} | ${state.twoTone ? "Two-tone" : "Single color"} | Scale ${state.fitScale.toFixed(2)}x`;
+        assetStatus.textContent = activeAsset
+          ? `Selected asset: ${activeAsset.name}`
+          : "No asset selected. Upload or pick one from the library.";
+      }
+
+      function applyStylePlacement(styleKey) {
+        const stylePreset = styleMap[styleKey];
+        if (!stylePreset) {
+          return;
+        }
+
+        state.fitScale = stylePreset.defaultFitScale;
+        state.offsetX = stylePreset.defaultOffsetX;
+        state.offsetY = stylePreset.defaultOffsetY;
+
+        fitScaleInput.value = String(state.fitScale);
+        offsetXInput.value = String(state.offsetX);
+        offsetYInput.value = String(state.offsetY);
+      }
+
+      fitScaleInput.addEventListener("input", () => {
+        state.fitScale = Number(fitScaleInput.value);
+        render();
+      });
+
+      offsetXInput.addEventListener("input", () => {
+        state.offsetX = Number(offsetXInput.value);
+        render();
+      });
+
+      offsetYInput.addEventListener("input", () => {
+        state.offsetY = Number(offsetYInput.value);
+        render();
+      });
+
+      pocketToggle.addEventListener("change", () => {
+        state.pocket = pocketToggle.checked;
+        render();
+      });
+
+      drawToggle.addEventListener("change", () => {
+        state.drawstrings = drawToggle.checked;
+        render();
+      });
+
+      alignToggle.addEventListener("change", () => {
+        state.showGuides = alignToggle.checked;
+        render();
+      });
+
+      showAssetToggle.addEventListener("change", () => {
+        state.showAsset = showAssetToggle.checked;
+        render();
+      });
+
+      assetScaleInput.addEventListener("input", () => {
+        state.assetScale = Number(assetScaleInput.value);
+        render();
+      });
+
+      assetOffsetXInput.addEventListener("input", () => {
+        state.assetOffsetX = Number(assetOffsetXInput.value);
+        render();
+      });
+
+      assetOffsetYInput.addEventListener("input", () => {
+        state.assetOffsetY = Number(assetOffsetYInput.value);
+        render();
+      });
+
+      assetOpacityInput.addEventListener("input", () => {
+        state.assetOpacity = Number(assetOpacityInput.value);
+        render();
+      });
+
+      saveAlignBtn.addEventListener("click", () => {
+        if (!hasUploadedAssets()) {
+          return;
+        }
+
+        saveCurrentUploadAlignmentForStyle(state.style);
+        assetStatus.textContent = `Saved ${state.style} upload alignment.`;
+      });
+
+      resetAlignBtn.addEventListener("click", () => {
+        if (!hasUploadedAssets()) {
+          return;
+        }
+
+        resetUploadAlignmentForStyle(state.style);
+        render();
+      });
+
+      clearAssetBtn.addEventListener("click", () => {
+        removeUploadedAssetById(state.assetId);
+        state.assetId = null;
+        renderAssets();
+        render();
+      });
+
+      assetUpload.addEventListener("change", () => {
+        const selectedFiles = Array.from(assetUpload.files || []);
+        if (selectedFiles.length === 0) {
+          return;
+        }
+
+        selectedFiles.forEach((file, index) => {
+          const uploadId = `upload-${Date.now()}-${index}`;
+          const objectUrl = URL.createObjectURL(file);
+          assets.unshift({
+            id: uploadId,
+            name:
+              file.name.replace(/\.[^.]+$/, "").slice(0, 16) || "Custom Upload",
+            url: objectUrl,
+            kind: "upload",
+          });
+          state.assetId = uploadId;
+        });
+
+        applyUploadAlignmentForStyle(state.style);
+
+        assetUpload.value = "";
+        renderAssets();
+        render();
+      });
+
+      window.addEventListener("beforeunload", () => {
+        assets.forEach((asset) => {
+          if (asset.kind === "upload") {
+            URL.revokeObjectURL(asset.url);
+          }
+        });
+      });
+
+      applyStylePlacement(state.style);
+      renderAssets();
+      render();
+    </script>
+  </body>
+</html>
